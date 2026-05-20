@@ -1,0 +1,929 @@
+---
+title: "Vedat Erdem Özkul — Deutsche Telekom Interview Portfolio"
+format:
+  html:
+    self-contained: true
+    toc: false
+    theme: none
+    page-layout: full
+execute:
+  echo: false
+---
+
+```{=html}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#090909;
+  --surface:#141414;
+  --text:#f4f0eb;
+  --muted:#969696;
+  --soft:#c8c1b8;
+  --border:rgba(255,255,255,.09);
+  --border2:rgba(255,255,255,.18);
+  --magenta:#e20074;
+  --magenta2:#ff4da6;
+  --green:#1D9E75;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(226,0,116,.22), transparent 34%),
+    radial-gradient(circle at 10% 30%, rgba(255,77,166,.08), transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  line-height:1.65;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:58px;
+  padding:0 34px;
+  display:flex;
+  align-items:center;
+  gap:28px;
+  background:rgba(9,9,9,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  margin-right:auto;
+  font-family:'DM Serif Display',serif;
+  font-size:20px;
+}
+
+.logo span{
+  color:var(--magenta2);
+}
+
+nav a{
+  height:58px;
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+
+nav a:hover{
+  color:var(--magenta2);
+}
+
+.centered-hero{
+  position:relative;
+  min-height:calc(100vh - 58px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 24px 70px;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 7%, rgba(226,0,116,.38), transparent 30%),
+    radial-gradient(circle at 50% 48%, rgba(226,0,116,.16), transparent 42%),
+    linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.95));
+}
+
+.hero-grid-lines{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      transparent 11.5%,
+      rgba(255,255,255,.075) 11.6%,
+      transparent 11.7%,
+      transparent 19.2%,
+      rgba(255,255,255,.055) 19.3%,
+      transparent 19.4%,
+      transparent 80.5%,
+      rgba(255,255,255,.055) 80.6%,
+      transparent 80.7%,
+      transparent 88.3%,
+      rgba(255,255,255,.075) 88.4%,
+      transparent 88.5%
+    );
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:920px;
+  margin:0 auto;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 18px;
+  border-radius:14px;
+  background:rgba(226,0,116,.08);
+  color:var(--magenta2);
+  border:1px solid rgba(226,0,116,.65);
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:34px;
+}
+
+.kicker::before{
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--magenta2);
+  box-shadow:0 0 20px var(--magenta2);
+}
+
+.centered-hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(76px, 10vw, 150px);
+  line-height:.95;
+  letter-spacing:-.055em;
+  font-weight:400;
+  margin-bottom:28px;
+}
+
+.hero-divider{
+  width:84px;
+  height:1px;
+  background:var(--magenta);
+  margin:0 auto 24px;
+  box-shadow:0 0 18px rgba(226,0,116,.8);
+}
+
+.centered-hero h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px, 5.2vw, 78px);
+  line-height:.95;
+  letter-spacing:-.045em;
+  font-style:italic;
+  font-weight:400;
+  margin-bottom:30px;
+}
+
+.centered-hero h2 em{
+  color:var(--magenta2);
+}
+
+.centered-hero p{
+  max-width:780px;
+  margin:0 auto;
+  color:var(--soft);
+  font-size:18px;
+}
+
+.pro-note{
+  margin-top:18px !important;
+  color:#aaa !important;
+  font-size:15px !important;
+}
+
+.hero-button{
+  margin-top:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-width:300px;
+  padding:15px 28px;
+  border-radius:12px;
+  border:1px solid var(--magenta);
+  color:var(--text);
+  background:rgba(226,0,116,.06);
+  font-weight:500;
+}
+
+.hero-button span{
+  color:var(--magenta2);
+  font-size:24px;
+}
+
+section:not(.hero){
+  max-width:1120px;
+  margin:0 auto;
+  padding:82px 24px 0;
+}
+
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:16px;
+}
+
+.section-head h2{
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--magenta2);
+  font-weight:700;
+}
+
+.section-head p{
+  max-width:560px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.journey-timeline{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+}
+
+.journey-item{
+  min-height:260px;
+  padding:22px;
+  border-radius:22px;
+  background:rgba(20,20,20,.92);
+  border:1px solid var(--border);
+}
+
+.journey-item.active{
+  border-color:rgba(226,0,116,.45);
+  background:linear-gradient(145deg, rgba(226,0,116,.13), rgba(20,20,20,.92));
+}
+
+.journey-year{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:22px;
+  background:#090909;
+  color:var(--magenta2);
+  border:1px solid rgba(226,0,116,.55);
+  font-family:'DM Serif Display',serif;
+  font-size:20px;
+}
+
+.journey-item h3{
+  font-size:15px;
+  line-height:1.25;
+  margin-bottom:10px;
+}
+
+.journey-item p{
+  color:#aaa;
+  font-size:12px;
+}
+
+.mini-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:16px;
+}
+
+.mini-tags span,
+.tag{
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:4px 7px;
+  border-radius:100px;
+  color:var(--magenta2);
+  border:1px solid rgba(226,0,116,.18);
+  background:rgba(226,0,116,.08);
+}
+
+.match-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.match-card{
+  display:grid;
+  grid-template-columns:1fr 58px 1fr;
+  gap:16px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:rgba(255,255,255,.035);
+}
+
+.side{
+  padding:20px;
+  border-radius:18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+
+.side.role{
+  border-left:3px solid var(--magenta);
+}
+
+.side.me{
+  border-left:3px solid var(--green);
+}
+
+.label{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  margin-bottom:7px;
+}
+
+.side h3{
+  font-size:17px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+
+.side p{
+  color:#aaa;
+  font-size:13px;
+}
+
+.bridge{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--magenta2);
+  font-size:30px;
+  font-family:'DM Serif Display',serif;
+}
+
+.poster-showcase{
+  margin-bottom:28px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:24px;
+  align-items:center;
+  padding:24px;
+  border-radius:28px;
+  background:linear-gradient(145deg, rgba(226,0,116,.12), rgba(255,255,255,.025));
+  border:1px solid rgba(226,0,116,.25);
+}
+
+.poster-copy h3{
+  font-family:'DM Serif Display',serif;
+  font-size:38px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.poster-copy p{
+  color:#aaa;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.poster-link{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 16px;
+  border-radius:12px;
+  border:1px solid var(--magenta);
+  background:rgba(226,0,116,.06);
+  font-size:13px;
+}
+
+.poster-frame{
+  display:block;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid var(--border2);
+  background:#111;
+}
+
+.poster-frame img{
+  width:100%;
+  display:block;
+}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.project{
+  overflow:hidden;
+  border-radius:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+}
+
+.project-img{
+  height:190px;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(226,0,116,.45), transparent 35%),
+    linear-gradient(135deg, #202020, #0b0b0b);
+}
+
+.project-body{
+  padding:20px;
+}
+
+.project-body h3{
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.project-body p{
+  font-size:13px;
+  color:#aaa;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:14px;
+}
+
+.workflow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.step{
+  min-height:170px;
+  padding:18px;
+  border-radius:22px;
+  background:linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+  border:1px solid var(--border);
+}
+
+.step-num{
+  color:var(--magenta2);
+  font-family:'DM Serif Display',serif;
+  font-size:32px;
+  margin-bottom:18px;
+}
+
+.step h3{
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.step p{
+  font-size:12px;
+  color:#aaa;
+}
+
+.tools{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.tool{
+  padding:18px;
+  border-radius:18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+
+.tool strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.tool span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.roadmap{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.road{
+  padding:24px;
+  border-radius:24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+
+.road h3{
+  color:var(--magenta2);
+  font-family:'DM Serif Display',serif;
+  font-size:30px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.road ul{
+  padding-left:18px;
+  color:#aaa;
+  font-size:13px;
+}
+
+.closing{
+  max-width:1120px;
+  margin:82px auto 90px;
+  padding:44px;
+  border-radius:28px;
+  border:1px solid rgba(226,0,116,.28);
+  background:linear-gradient(135deg, rgba(226,0,116,.18), rgba(255,255,255,.025));
+}
+
+.closing h2{
+  font-family:'DM Serif Display',serif;
+  font-size:42px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.closing p{
+  max-width:760px;
+  color:var(--soft);
+  font-size:16px;
+}
+
+@media(max-width:1000px){
+  .journey-timeline{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:900px){
+  nav{
+    overflow-x:auto;
+    padding:0 20px;
+  }
+
+  .match-card{
+    grid-template-columns:1fr;
+  }
+
+  .bridge{
+    transform:rotate(90deg);
+  }
+
+  .project-grid,
+  .workflow,
+  .tools,
+  .roadmap,
+  .poster-showcase{
+    grid-template-columns:1fr;
+  }
+
+  .section-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:600px){
+  .journey-timeline{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+```
+
+```{=html}
+<nav>
+  <div class="logo">Vedat Erdem <span>Özkul</span></div>
+  <a href="#journey">Journey</a>
+  <a href="#path">Path</a>
+  <a href="#match">Match</a>
+  <a href="#projects">Projects</a>
+  <a href="#ai">AI Workflow</a>
+  <a href="#tools">Tools</a>
+  <a href="#contribution">Contribution</a>
+</nav>
+
+<main>
+
+<section class="hero centered-hero">
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="kicker">Digital Events · Marketing · AI-supported Workflow</div>
+
+    <h1>
+      Vedat Erdem<br>
+      Özkul
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <h2>
+      for <em>Deutsche Telekom</em><br>
+      Interview <em>Portfolio</em>
+    </h2>
+
+    <p>
+      I combine marketing leadership, event coordination, visual communication and AI-supported workflows.
+      This portfolio demonstrates how my professional experience aligns with the Digital Events role at Deutsche Telekom.
+    </p>
+
+    <p class="pro-note">
+      I am not a traditional student profile. I am a professional who is relocating his career to Germany and pursuing a master’s degree in International Management to connect my previous management experience with the German business environment.
+    </p>
+
+    <a href="#journey" class="hero-button">
+      Explore My Professional Journey <span>→</span>
+    </a>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="section-head">
+
+</div>
+    <h2>Professional Journey</h2>
+    <p>A compact view of how my background evolved from spatial design and project coordination into marketing, events, CRM and AI-supported business workflows.</p>
+  </div>
+
+  <div class="journey-timeline">
+    <div class="journey-item">
+      <div class="journey-year">01</div>
+      <h3>Architecture & Spatial Thinking</h3>
+      <p>Design logic, visual communication, user experience and structured problem solving.</p>
+      <div class="mini-tags"><span>Design</span><span>UX Thinking</span><span>Visualization</span></div>
+    </div>
+
+    <div class="journey-item">
+      <div class="journey-year">02</div>
+      <h3>Project & Site Coordination</h3>
+      <p>Coordinating people, timing, suppliers and dependencies under real execution pressure.</p>
+      <div class="mini-tags"><span>Coordination</span><span>Execution</span><span>Stakeholders</span></div>
+    </div>
+
+    <div class="journey-item">
+      <div class="journey-year">03</div>
+      <h3>Brand & Marketing Management</h3>
+      <p>Building communication systems, campaigns, catalogues, showroom language and brand consistency.</p>
+      <div class="mini-tags"><span>Brand</span><span>Campaigns</span><span>Content</span></div>
+    </div>
+
+    <div class="journey-item">
+      <div class="journey-year">04</div>
+      <h3>Fairs, Seminars & Experience Design</h3>
+      <p>Managing fair participation, professional seminars and customer-facing brand environments.</p>
+      <div class="mini-tags"><span>Events</span><span>Seminars</span><span>Experience</span></div>
+    </div>
+
+    <div class="journey-item">
+      <div class="journey-year">05</div>
+      <h3>CRM, Process & Data Mindset</h3>
+      <p>Connecting customer journeys, showroom operations, sales processes and digital tracking logic.</p>
+      <div class="mini-tags"><span>CRM</span><span>Process</span><span>Reporting</span></div>
+    </div>
+
+    <div class="journey-item active">
+      <div class="journey-year">06</div>
+      <h3>Germany Career Transition</h3>
+      <p>Relocating my professional career to Germany through International Management, AI tools and digital business skills.</p>
+      <div class="mini-tags"><span>Germany</span><span>AI</span><span>Digital Events</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="section-head">
+    <h2>My Path · My Tools · My Workflow</h2>
+    <p>A visual roadmap showing the professional path, tools and mindset that brought me to this digital event and AI-supported workflow direction.</p>
+  </div>
+
+  <div class="poster-showcase">
+    <div class="poster-copy">
+      <span class="label">Personal roadmap</span>
+      <h3>The path that brought me here</h3>
+      <p>
+        This poster explains how different environments shaped the same mindset:
+        adapt, learn, leverage and create. It connects my creative background,
+        architecture education, professional experience and current AI-supported workflow.
+      </p>
+
+      <a class="poster-link" href="posterme.png" target="_blank">
+        Open full roadmap <span>→</span>
+      </a>
+    </div>
+
+    <a class="poster-frame" href="posterme.png" target="_blank">
+      <img src="posterme.png" alt="My Path My Tools My Workflow poster">
+    </a>
+  </div>
+</section>
+
+<section id="match">
+  <div class="section-head">
+    <h2>Role Requirements ↔ My Evidence</h2>
+    <p>The goal is simple: show the role’s needs on one side and concrete transferable evidence on the other.</p>
+  </div>
+
+  <div class="match-grid">
+    <div class="match-card">
+      <div class="side role">
+        <span class="label">Role needs</span>
+        <h3>Digital event coordination</h3>
+        <p>Planning, preparing and coordinating webinars, virtual events and online formats.</p>
+      </div>
+      <div class="bridge">→</div>
+      <div class="side me">
+        <span class="label">My evidence</span>
+        <h3>Fair, seminar, event & project coordination</h3>
+        <p>Managed and designed INTERMOB — international furniture industry fair — processes, architect / contractor seminars for Çamsan Ordu, and multi-team workflows from planning to execution as both an architect and marketing manager.</p>
+      </div>
+    </div>
+
+    <div class="match-card">
+      <div class="side role">
+        <span class="label">Role needs</span>
+        <h3>Content production</h3>
+        <p>Preparing visual, written and video-based content for digital formats and event communication.</p>
+      </div>
+      <div class="bridge">→</div>
+      <div class="side me">
+        <span class="label">My evidence</span>
+        <h3>Brand, campaign & visual communication</h3>
+        <p>Led catalogues, campaign visuals, showroom communication, social media content and brand materials at Çamsan Ordu.</p>
+      </div>
+    </div>
+
+    <div class="match-card">
+      <div class="side role">
+        <span class="label">Role needs</span>
+        <h3>AI interest and innovation mindset</h3>
+        <p>Exploring AI-supported workflows for communication, preparation, content and productivity.</p>
+      </div>
+      <div class="bridge">→</div>
+      <div class="side me">
+        <span class="label">My evidence</span>
+        <h3>AI as a practical productivity layer</h3>
+        <p>This interview portfolio is a concrete example: I designed the concept and direction myself, while using AI to help me structure the content, refine the HTML/CSS implementation and turn the idea into a working website for this interview.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <h2>Selected Proof / Projects</h2>
+    <p>Concrete examples that show event thinking, brand experience, content production and process ownership.</p>
+  </div>
+
+  <div class="poster-showcase">
+    <div class="poster-copy">
+      <span class="label">Selected poster</span>
+      <h3>From Concept to Execution</h3>
+      <p>
+        A visual summary of my annual fair stand concept and execution leadership for Çamsan Ordu,
+        connecting design direction, brand positioning and on-site event implementation.
+      </p>
+      <a class="poster-link" href="poster-erdem.png" target="_blank">
+        Open full poster <span>→</span>
+      </a>
+    </div>
+
+    <a class="poster-frame" href="poster-erdem.png" target="_blank">
+      <img src="poster-erdem.png" alt="From Concept to Execution poster">
+    </a>
+  </div>
+<div class="poster-showcase">
+
+  <div class="poster-copy">
+    <span class="label">INTERMOB Process Film</span>
+
+    <h3>From Concept to Reality</h3>
+
+    <p>
+      After presenting the fair stand concept poster, this short process film shows
+      how the idea moved from design direction into real on-site execution.
+    </p>
+
+    <a class="poster-link" href="intermob.mp4" target="_blank">
+      Open video <span>→</span>
+    </a>
+  </div>
+
+  <div class="poster-frame">
+    <video controls preload="metadata" style="width:100%; display:block;">
+      <source src="intermob.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+  <div class="project-grid">
+    <div class="project">
+      <div class="project-img"></div>
+      <div class="project-body">
+        <h3>INTERMOB Fair Management</h3>
+        <p>Concept, budgeting, coordination, brand consistency and on-site execution for multi-year fair participation.</p>
+        <div class="tags"><span class="tag">Event</span><span class="tag">Brand</span><span class="tag">Coordination</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-img"></div>
+      <div class="project-body">
+        <h3>Showroom Experience Design</h3>
+        <p>Designed a showroom experience inspired by minimal retail environments, focusing on product visibility and customer journey.</p>
+        <div class="tags"><span class="tag">Experience</span><span class="tag">Retail</span><span class="tag">Journey</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-img"></div>
+      <div class="project-body">
+        <h3>CRM & Odoo–SAP Process Thinking</h3>
+        <p>Supported the bridge between sales, showroom operations and digital tracking through CRM-oriented process design.</p>
+        <div class="tags"><span class="tag">CRM</span><span class="tag">Process</span><span class="tag">Data</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="section-head">
+    <h2>AI-supported Workflow</h2>
+    <p>How I use AI practically — not as a shortcut, but as a productivity layer for structured business work.</p>
+  </div>
+
+  <div class="workflow">
+    <div class="step"><div class="step-num">01</div><h3>Research</h3><p>Understand company, role, audience, platform landscape and terminology faster.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>Structure</h3><p>Turn complex requirements into matrices, workflows, checklists and presentation logic.</p></div>
+    <div class="step"><div class="step-num">03</div><h3>Visualize</h3><p>Create mockups, layouts, concept boards and communication structures.</p></div>
+    <div class="step"><div class="step-num">04</div><h3>Produce</h3><p>Support content drafts, event scripts, social snippets and post-event materials.</p></div>
+    <div class="step"><div class="step-num">05</div><h3>Improve</h3><p>Use feedback, KPIs and reporting logic to refine communication and event performance.</p></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="section-head">
+    <h2>Tool Stack</h2>
+    <p>Tools and platforms I can connect to digital event work.</p>
+  </div>
+
+  <div class="tools">
+    <div class="tool"><strong>Microsoft 365</strong><span>PowerPoint, Excel, Teams, structured communication</span></div>
+    <div class="tool"><strong>Adobe Tools</strong><span>Photoshop, Premiere Pro basics, visual communication</span></div>
+    <div class="tool"><strong>CRM / Process</strong><span>Odoo, SAP bridge experience, customer journey thinking</span></div>
+    <div class="tool"><strong>AI Tools</strong><span>Research, structure, content, visual ideation, learning support</span></div>
+    <div class="tool"><strong>R Basics</strong><span>Data visualization and academic analytics workflow</span></div>
+    <div class="tool"><strong>Event Platforms</strong><span>Teams, Zoom / webinar logic, platform learning mindset</span></div>
+    <div class="tool"><strong>Brand Systems</strong><span>Identity, campaign language, visual consistency</span></div>
+    <div class="tool"><strong>Stakeholder Work</strong><span>Board, agencies, sales, customers, external partners</span></div>
+  </div>
+</section>
+
+<section id="contribution">
+  <div class="section-head">
+    <h2>First 90 Days Contribution</h2>
+    <p>How I would aim to create value quickly while learning Telekom’s internal workflows.</p>
+  </div>
+
+  <div class="roadmap">
+    <div class="road"><h3>Month 1</h3><ul><li>Learn internal event workflows and platform standards</li><li>Support preparation documents and event checklists</li><li>Map stakeholder and content flow</li></ul></div>
+    <div class="road"><h3>Month 2</h3><ul><li>Support event communication and content preparation</li><li>Assist with live coordination and post-event materials</li><li>Bring AI-supported structure into repetitive workflows</li></ul></div>
+    <div class="road"><h3>Month 3</h3><ul><li>Take ownership of defined sub-processes</li><li>Improve templates, documentation and reporting logic</li><li>Contribute as reliable project and communication support</li></ul></div>
+  </div>
+</section>
+
+<div class="closing">
+  <h2>My core value</h2>
+  <p>
+    I am not only applying as someone who wants to learn digital events.
+    I bring event logic, marketing ownership, visual communication, stakeholder coordination and AI-supported productivity —
+    and I want to transfer this background into a modern digital event environment at Deutsche Telekom.
+  </p>
+</div>
+
+</main>
+```
